@@ -8,8 +8,11 @@
  * bilinen kelime); başka yerde süs olarak kullanılmaz.
  */
 @theme {
-  --color-paper: #f3f5f9;
+  --color-paper: #eef1f7;
   --color-card: #ffffff;
+  --color-sunk: #f5f7fb; /* panel içi ikinci katman */
+  --color-night: #131b3a; /* öne çıkan koyu panel */
+  --color-night-2: #1d2752;
   --color-ink: #18213f;
   --color-muted: #5f6782;
   --color-line: #d8dde8;
@@ -23,6 +26,9 @@
   --color-bad-soft: #fbe7e5;
   --color-warn: #a36400;
   --color-warn-soft: #fbf0d6;
+
+  --shadow-panel: 0 1px 0 rgb(24 33 63 / 0.04), 0 1px 3px rgb(24 33 63 / 0.06), 0 8px 24px -12px rgb(24 33 63 / 0.12);
+  --shadow-lift: 0 1px 0 rgb(24 33 63 / 0.05), 0 12px 32px -12px rgb(24 33 63 / 0.28);
 
   --font-sans: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;

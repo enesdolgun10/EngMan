@@ -32,9 +32,95 @@ export function buttonClass(variant: Variant = "primary", size: "sm" | "md" | "l
   );
 }
 
-/** Düz bir kâğıt yaprağı: ince çerçeve, gölge yok. */
+/** Panel: beyaz yüzey, ince çerçeve, hafif derinlik. */
 export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={clsx("rounded-md border border-line bg-card p-5", className)} {...props} />;
+  return <div className={clsx("rounded-xl border border-line/70 bg-card p-5 shadow-panel", className)} {...props} />;
+}
+
+/** Başlıklı panel. `action` sağ üstte durur (bağlantı, seçici vb.). */
+export function Panel({
+  title,
+  hint,
+  action,
+  className,
+  children,
+}: {
+  title?: ReactNode;
+  hint?: ReactNode;
+  action?: ReactNode;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className={clsx("rounded-xl border border-line/70 bg-card p-5 shadow-panel md:p-6", className)}>
+      {(title || action) && (
+        <header className="mb-4 flex items-start justify-between gap-3">
+          <div>
+            {title && <h2 className="font-semibold">{title}</h2>}
+            {hint && <p className="mt-0.5 text-sm text-muted">{hint}</p>}
+          </div>
+          {action}
+        </header>
+      )}
+      {children}
+    </section>
+  );
+}
+
+/** Dairesel ilerleme göstergesi. */
+export function Ring({
+  value,
+  size = 96,
+  stroke = 9,
+  color = "var(--color-accent)",
+  track = "var(--color-line)",
+  children,
+}: {
+  value: number; // 0-1
+  size?: number;
+  stroke?: number;
+  color?: string;
+  track?: string;
+  children?: ReactNode;
+}) {
+  const r = (size - stroke) / 2;
+  const c = 2 * Math.PI * r;
+  const v = Math.max(0, Math.min(1, value));
+  return (
+    <div className="relative inline-grid shrink-0 place-items-center" style={{ width: size, height: size }}>
+      <svg width={size} height={size} className="-rotate-90" aria-hidden>
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={track} strokeWidth={stroke} />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          stroke={color}
+          strokeWidth={stroke}
+          strokeLinecap="round"
+          strokeDasharray={c}
+          strokeDashoffset={c * (1 - v)}
+          className="transition-[stroke-dashoffset] duration-700"
+        />
+      </svg>
+      <div className="absolute inset-0 grid place-items-center text-center">{children}</div>
+    </div>
+  );
+}
+
+/** Kişinin baş harfleri, renkli bir dairede. */
+export function Avatar({ name, className }: { name: string; className?: string }) {
+  const initials = name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0]!.toLocaleUpperCase("tr-TR"))
+    .join("");
+  return (
+    <span className={clsx("grid size-9 shrink-0 place-items-center rounded-full bg-night text-sm font-bold text-marker", className)}>
+      {initials || "?"}
+    </span>
+  );
 }
 
 /**
@@ -44,10 +130,10 @@ export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
 export function Sheet({ remaining = 0, className, children }: { remaining?: number; className?: string; children: ReactNode }) {
   const edges = Math.min(2, Math.max(0, remaining));
   return (
-    <div className="relative" style={{ paddingBottom: edges * 6 }}>
-      {edges >= 2 && <div aria-hidden className="absolute inset-x-4 top-3 bottom-0 rounded-md border border-line bg-card" />}
-      {edges >= 1 && <div aria-hidden className="absolute inset-x-2 top-1.5 bottom-1.5 rounded-md border border-line bg-card" />}
-      <div className={clsx("relative rounded-md border border-line bg-card", className)}>{children}</div>
+    <div className="relative" style={{ paddingBottom: edges * 7 }}>
+      {edges >= 2 && <div aria-hidden className="absolute inset-x-5 top-3 bottom-0 rounded-xl border border-line/70 bg-card/70" />}
+      {edges >= 1 && <div aria-hidden className="absolute inset-x-2.5 top-1.5 bottom-1.5 rounded-xl border border-line/70 bg-card" />}
+      <div className={clsx("relative rounded-xl border border-line/70 bg-card shadow-panel", className)}>{children}</div>
     </div>
   );
 }
@@ -67,7 +153,7 @@ export function masteryColor(m: number): string {
 
 export function MasteryBar({ value, className }: { value: number; className?: string }) {
   return (
-    <div className={clsx("h-1 w-full overflow-hidden rounded-full bg-line", className)}>
+    <div className={clsx("h-1.5 w-full overflow-hidden rounded-full bg-line", className)}>
       <div
         className="h-full rounded-full transition-[width] duration-500"
         style={{ width: `${Math.max(2, value)}%`, background: masteryColor(value) }}

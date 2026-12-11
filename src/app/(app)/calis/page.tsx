@@ -364,7 +364,7 @@ function QuestionCard({
                     disabled={!!outcome}
                     onClick={() => submit(opt)}
                     className={clsx(
-                      "flex min-h-14 items-center gap-3 rounded-lg border px-3.5 py-3 text-left text-lg transition-colors",
+                      "flex min-h-14 items-center gap-3 rounded-lg border px-3.5 py-3 text-left text-lg transition-colors hover:bg-sunk",
                       !outcome && "border-line hover:border-accent hover:text-accent",
                       outcome && isAnswer && "border-good/50",
                       outcome && isPicked && !isAnswer && "border-bad/50",

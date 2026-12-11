@@ -6,6 +6,9 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { SyncBadge } from "@/components/Account";
+import { WeekDots } from "@/components/charts";
+import { Avatar } from "@/components/ui";
+import { useNow } from "@/lib/use-now";
 import { useHydrated, useStore } from "@/lib/store";
 import { currentStreak } from "@/lib/stats";
 
@@ -32,6 +35,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const daily = useStore((s) => s.daily);
   const pathname = usePathname();
   const router = useRouter();
+  const now = useNow();
 
   useEffect(() => {
     if (hydrated && !profile) router.replace("/baslangic");
@@ -45,39 +49,55 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const focus = pathname.startsWith("/calis");
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-6xl">
+    <div className="mx-auto flex min-h-dvh max-w-[1400px]">
       {/* Masaüstü yan menü */}
-      <aside className="sticky top-0 hidden h-dvh w-56 shrink-0 flex-col border-r border-line px-5 py-7 md:flex">
-        <Link href="/bugun" className="mb-10 self-start">
-          <Logo />
-        </Link>
-        <nav className="-mx-2 flex flex-col gap-0.5">
-          {NAV.map(({ href, label, icon: Icon }) => {
-            const active = pathname.startsWith(href);
-            return (
-              <Link
-                key={href}
-                href={href}
-                aria-current={active ? "page" : undefined}
-                className={clsx(
-                  "flex items-center gap-3 rounded-md px-2 py-2 transition-colors",
-                  active ? "bg-accent-soft font-semibold text-accent" : "text-muted hover:text-ink",
-                )}
-              >
-                <Icon size={18} strokeWidth={active ? 2.25 : 1.75} /> {label}
-              </Link>
-            );
-          })}
-        </nav>
-        <div className="mt-auto text-sm">
-          <div className="font-semibold">{profile.name}</div>
-          <div className="text-muted">{profile.level} seviyesi</div>
-          <div className="text-muted">{streak > 0 ? `${streak} günlük seri` : "Seri henüz başlamadı"}</div>
-          <SyncBadge />
+      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-6 p-4 md:flex">
+        <div className="flex h-full flex-col rounded-2xl border border-line/70 bg-card p-4 shadow-panel">
+          <Link href="/bugun" className="mb-8 self-start px-2 pt-1">
+            <Logo />
+          </Link>
+          <nav className="flex flex-col gap-0.5">
+            {NAV.map(({ href, label, icon: Icon }) => {
+              const active = pathname.startsWith(href);
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  aria-current={active ? "page" : undefined}
+                  className={clsx(
+                    "flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors",
+                    active ? "bg-night font-semibold text-white" : "text-muted hover:bg-sunk hover:text-ink",
+                  )}
+                >
+                  <Icon size={18} strokeWidth={active ? 2.25 : 1.75} className={active ? "text-marker" : undefined} /> {label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="mt-auto space-y-4">
+            <div className="rounded-xl bg-sunk p-3.5">
+              <div className="mb-3 flex items-baseline justify-between">
+                <span className="text-sm font-semibold">Bu hafta</span>
+                <span className="text-xs text-muted">{streak > 0 ? `${streak} günlük seri` : "Seri yok"}</span>
+              </div>
+              <WeekDots daily={daily} now={now} />
+            </div>
+            <div className="flex items-center gap-3 px-1">
+              <Avatar name={profile.name} />
+              <div className="min-w-0 text-sm">
+                <div className="truncate font-semibold">{profile.name}</div>
+                <div className="text-xs text-muted">{profile.level} seviyesi</div>
+              </div>
+            </div>
+            <div className="px-1">
+              <SyncBadge />
+            </div>
+          </div>
         </div>
       </aside>
 
-      <main className={clsx("min-w-0 flex-1 px-4 pt-6 md:px-10 md:pb-10", focus ? "pb-6" : "pb-28")}>{children}</main>
+      <main className={clsx("min-w-0 flex-1 px-4 pt-6 md:px-8 md:pt-8 md:pb-10", focus ? "pb-6" : "pb-28")}>{children}</main>
 
       {/* Mobil alt menü (ileride mobil uygulamayla aynı yapı) */}
       {!focus && (

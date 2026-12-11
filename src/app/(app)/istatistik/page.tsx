@@ -3,7 +3,8 @@
 import { useMemo } from "react";
 import { ALL_CATEGORIES } from "@/core/data/categories";
 import { DAY, dayKey, getWord, startOfDay, statusOf } from "@/core/engine";
-import { Card, MasteryBar, PageTitle } from "@/components/ui";
+import { ActivityCalendar } from "@/components/charts";
+import { Card, MasteryBar, PageTitle, Panel, Ring } from "@/components/ui";
 import { currentStreak, longestStreak } from "@/lib/stats";
 import { useStore } from "@/lib/store";
 import { useNow } from "@/lib/use-now";
@@ -61,23 +62,53 @@ export default function StatsPage() {
     <div className="pop-in">
       <PageTitle title="İstatistik" subtitle="İlerlemen, alanların ve zorlandığın kelimeler." />
 
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        {[
-          { k: "Toplam kelime", v: data.all.length },
-          { k: "Öğrenilen", v: data.mastered },
-          { k: "Seri (en uzun)", v: `${currentStreak(daily)} (${longestStreak(daily)})` },
-          { k: "Toplam XP", v: data.totalXp },
-        ].map((s) => (
-          <Card key={s.k}>
-            <div className="font-display text-3xl font-extrabold">{s.v}</div>
-            <div className="text-sm text-muted">{s.k}</div>
-          </Card>
-        ))}
+      <div className="grid gap-4 lg:grid-cols-12">
+        <section className="relative overflow-hidden rounded-2xl bg-night p-6 text-white shadow-lift lg:col-span-5">
+          <div className="flex items-center gap-6">
+            <Ring
+              value={data.all.length ? data.mastered / data.all.length : 0}
+              size={120}
+              stroke={11}
+              color="var(--color-marker)"
+              track="rgb(255 255 255 / 0.12)"
+            >
+              <div>
+                <div className="font-display text-2xl font-extrabold">
+                  %{data.all.length ? Math.round((data.mastered / data.all.length) * 100) : 0}
+                </div>
+                <div className="text-[11px] text-white/60">öğrenildi</div>
+              </div>
+            </Ring>
+            <div>
+              <p className="text-sm text-white/60">Listendeki kelimeler</p>
+              <p className="font-display text-4xl font-extrabold">{data.all.length}</p>
+              <p className="mt-1 text-white/80">{data.mastered} tanesi öğrenildi</p>
+            </div>
+          </div>
+        </section>
+        <dl className="grid gap-4 sm:grid-cols-3 lg:col-span-7">
+          {[
+            { k: "Seri", v: `${currentStreak(daily)} gün`, d: `En uzun ${longestStreak(daily)} gün` },
+            { k: "Toplam cevap", v: data.answered, d: `%${data.answered ? Math.round((data.correct / data.answered) * 100) : 0} doğru` },
+            { k: "Toplam puan", v: data.totalXp, d: "Zor sorular daha çok puan verir" },
+          ].map((s) => (
+            <Card key={s.k} className="flex flex-col justify-between">
+              <dt className="text-sm text-muted">{s.k}</dt>
+              <div>
+                <dd className="mt-3 font-display text-3xl font-extrabold">{s.v}</dd>
+                <p className="mt-1 text-xs text-muted">{s.d}</p>
+              </div>
+            </Card>
+          ))}
+        </dl>
+        <Panel title="Çalışma takvimi" hint="Son bir yıl, günlük cevap sayısına göre" className="lg:col-span-12">
+          <ActivityCalendar daily={daily} now={now} weeks={52} mobileWeeks={18} />
+        </Panel>
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <Card>
-          <h3 className="font-bold">Son 14 gün</h3>
+          <h3 className="font-semibold">Son 14 gün</h3>
           <p className="text-sm text-muted">
             Cevap sayısı, genel doğruluk %{data.answered ? Math.round((data.correct / data.answered) * 100) : 0}
           </p>
@@ -101,7 +132,7 @@ export default function StatsPage() {
         </Card>
 
         <Card>
-          <h3 className="font-bold">Skor dağılımı</h3>
+          <h3 className="font-semibold">Skor dağılımı</h3>
           <p className="text-sm text-muted">Kelimelerin doğru bilme skorlarına göre</p>
           <div className="mt-4 flex h-36 items-end gap-1.5">
             {data.buckets.map((n, i) => (
@@ -126,7 +157,7 @@ export default function StatsPage() {
         </Card>
 
         <Card>
-          <h3 className="font-bold">Alanlara göre</h3>
+          <h3 className="font-semibold">Alanlara göre</h3>
           <div className="mt-4 space-y-3.5">
             {data.byCat.length === 0 && <p className="text-sm text-muted">Henüz veri yok.</p>}
             {data.byCat.map(({ c, n, avg, acc }) => (
@@ -147,7 +178,7 @@ export default function StatsPage() {
         </Card>
 
         <Card>
-          <h3 className="font-bold">En çok zorlandıkların</h3>
+          <h3 className="font-semibold">En çok zorlandıkların</h3>
           <div className="mt-3 divide-y divide-line">
             {data.hardest.length === 0 && <p className="text-sm text-muted">Henüz yanlış cevap yok. Harika!</p>}
             {data.hardest.map((p) => {
