@@ -44,3 +44,4 @@ next-env.d.ts
 
 # önceki projenin yerel arşivi
 /_eski/
+/scripts/words/reports/

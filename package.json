@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "node --experimental-strip-types --test src/core/*.test.ts",
-    "keepalive": "node --env-file=.env.local scripts/keepalive.mjs"
+    "keepalive": "node --env-file=.env.local scripts/keepalive.mjs",
+    "words": "node --experimental-strip-types --env-file=.env.local scripts/words/generate.mjs"
   },
   "dependencies": {
     "@fontsource-variable/mona-sans": "^5.3.1",

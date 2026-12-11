@@ -183,17 +183,26 @@ export default function LoginPage() {
               </label>
 
               {mode !== "forgot" && (
-                <label className="block">
-                  <span className="flex justify-between text-sm font-semibold">
-                    Şifre
+                // Label yalnızca "Şifre" yazısını sarar: içinde düğme olursa, label'a yapılan
+                // dokunuş o düğmeyi ("Şifremi unuttum") tetikler.
+                <div>
+                  <div className="flex items-baseline justify-between">
+                    <label htmlFor="password" className="text-sm font-semibold">
+                      Şifre
+                    </label>
                     {mode === "login" && (
-                      <button type="button" onClick={() => switchMode("forgot")} className="font-medium text-muted hover:text-ink">
+                      <button
+                        type="button"
+                        onClick={() => switchMode("forgot")}
+                        className="py-1 text-sm font-medium text-muted hover:text-ink"
+                      >
                         Şifremi unuttum
                       </button>
                     )}
-                  </span>
-                  <span className="relative mt-1 block">
+                  </div>
+                  <div className="relative mt-1">
                     <input
+                      id="password"
                       type={show ? "text" : "password"}
                       required
                       minLength={6}
@@ -208,11 +217,12 @@ export default function LoginPage() {
                       onClick={() => setShow(!show)}
                       className="absolute inset-y-0 right-0 grid w-12 place-items-center text-muted hover:text-ink"
                       aria-label={show ? "Şifreyi gizle" : "Şifreyi göster"}
+                      aria-pressed={show}
                     >
                       {show ? <EyeOff size={18} /> : <Eye size={18} />}
                     </button>
-                  </span>
-                </label>
+                  </div>
+                </div>
               )}
 
               {error && <p className="rounded-lg bg-bad-soft p-3 text-sm text-bad">{error}</p>}
