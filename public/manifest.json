@@ -1,0 +1,9 @@
+{
+  "name": "EngMan",
+  "short_name": "EngMan",
+  "start_url": "/bugun",
+  "display": "standalone",
+  "background_color": "#f6f2ea",
+  "theme_color": "#f6f2ea",
+  "lang": "tr"
+}
