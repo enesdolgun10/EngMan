@@ -57,7 +57,7 @@ export default function Onboarding() {
 
   const steps = [
     {
-      title: "Merhaba! Sana nasıl hitap edelim?",
+      title: "Sana nasıl hitap edelim?",
       valid: true,
       body: (
         <input
@@ -66,7 +66,7 @@ export default function Onboarding() {
           onChange={(e) => setName(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && setStep(1)}
           placeholder="Adın"
-          className="h-14 w-full rounded-xl border border-line bg-card px-4 text-lg outline-none focus:border-ink"
+          className="h-14 w-full rounded-lg border border-line bg-card px-4 text-lg outline-none focus:border-accent"
         />
       ),
       footer: (
@@ -74,8 +74,8 @@ export default function Onboarding() {
           Zaten hesabın var mı?{" "}
           <Link href="/giris" className="font-semibold text-ink underline-offset-4 hover:underline">
             Giriş yap
-          </Link>{" "}
-          — ilerlemen kaldığı yerden gelsin.
+          </Link>
+          , ilerlemen kaldığı yerden devam etsin.
         </p>
       ),
     },
@@ -92,15 +92,14 @@ export default function Onboarding() {
                 key={c.id}
                 onClick={() => toggleInterest(c.id)}
                 className={clsx(
-                  "flex items-center gap-3 rounded-xl border p-3 text-left transition",
-                  on ? "border-ink bg-ink text-paper" : "border-line bg-card hover:border-ink/40",
+                  "flex items-center gap-3 rounded-lg border p-3 text-left transition",
+                  on ? "border-accent bg-accent-soft text-accent" : "border-line bg-card hover:border-accent/50",
                   !on && interests.length >= 4 && "opacity-50",
                 )}
               >
-                <span className="text-2xl">{c.emoji}</span>
                 <span className="flex-1">
                   <span className="block font-semibold">{c.label}</span>
-                  <span className={clsx("block text-sm", on ? "text-paper/70" : "text-muted")}>{c.description}</span>
+                  <span className={clsx("block text-sm", "text-muted")}>{c.description}</span>
                 </span>
                 {on && <Check size={18} />}
               </button>
@@ -142,8 +141,8 @@ export default function Onboarding() {
                   key={n}
                   onClick={() => setDaily(n)}
                   className={clsx(
-                    "rounded-xl border py-3 font-semibold",
-                    daily === n ? "border-ink bg-ink text-paper" : "border-line bg-card",
+                    "rounded-lg border py-3 font-semibold",
+                    daily === n ? "border-accent bg-accent-soft text-accent" : "border-line bg-card",
                   )}
                 >
                   {n}
@@ -179,7 +178,7 @@ export default function Onboarding() {
                   }
                   className={clsx(
                     "rounded-full border px-4 py-2 font-semibold transition",
-                    on ? "border-good bg-good text-white" : "border-line bg-card hover:border-ink/40",
+                    on ? "border-good bg-good text-white" : "border-line bg-card hover:border-accent/50",
                   )}
                 >
                   {w.word}
@@ -187,9 +186,9 @@ export default function Onboarding() {
               );
             })}
           </div>
-          <div className="mt-8 rounded-2xl border border-line bg-card p-5">
+          <div className="mt-8 rounded-md border border-line bg-card p-5">
             <div className="text-sm text-muted">Tahmini öğrenme seviyen</div>
-            <div className="mt-1 font-display text-3xl font-semibold">
+            <div className="mt-1 font-display text-3xl font-extrabold">
               {finalLevel} <span className="text-lg text-muted">· {LEVEL_DESC[finalLevel]}</span>
             </div>
             <div className="mt-4 flex flex-wrap gap-1.5">
@@ -234,7 +233,7 @@ export default function Onboarding() {
       </div>
 
       <div key={step} className="pop-in flex-1">
-        <h1 className="font-display text-3xl font-semibold tracking-tight md:text-4xl">{s.title}</h1>
+        <h1 className="font-display text-3xl font-extrabold md:text-4xl">{s.title}</h1>
         {s.sub && <p className="mt-2 text-muted">{s.sub}</p>}
         <div className="mt-8">{s.body}</div>
         {"footer" in s && s.footer}

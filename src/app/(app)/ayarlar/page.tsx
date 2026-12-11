@@ -65,7 +65,7 @@ export default function SettingsPage() {
               <input
                 value={profile.name}
                 onChange={(e) => update({ name: e.target.value })}
-                className="mt-1 h-11 w-full rounded-xl border border-line bg-paper px-3 outline-none focus:border-ink"
+                className="mt-1 h-11 w-full rounded-lg border border-line bg-paper px-3 outline-none focus:border-accent"
               />
             </label>
             <div>
@@ -76,8 +76,8 @@ export default function SettingsPage() {
                     key={l}
                     onClick={() => update({ level: l })}
                     className={clsx(
-                      "h-11 flex-1 rounded-xl border text-sm font-semibold",
-                      profile.level === l ? "border-ink bg-ink text-paper" : "border-line",
+                      "h-11 flex-1 rounded-lg border text-sm font-semibold",
+                      profile.level === l ? "border-accent bg-accent-soft text-accent" : "border-line",
                     )}
                   >
                     {l}
@@ -102,10 +102,10 @@ export default function SettingsPage() {
                   onClick={() => toggleInterest(c.id)}
                   className={clsx(
                     "rounded-full border px-3.5 py-2 text-sm font-semibold transition",
-                    on ? "border-ink bg-ink text-paper" : "border-line bg-paper hover:border-ink/40",
+                    on ? "border-accent bg-accent-soft text-accent" : "border-line bg-paper hover:border-accent/50",
                   )}
                 >
-                  {c.emoji} {c.label}
+                  {c.label}
                 </button>
               );
             })}
@@ -142,8 +142,8 @@ export default function SettingsPage() {
                     key={n}
                     onClick={() => update({ dailyNewWords: n })}
                     className={clsx(
-                      "h-11 rounded-xl border font-semibold",
-                      profile.dailyNewWords === n ? "border-ink bg-ink text-paper" : "border-line",
+                      "h-11 rounded-lg border font-semibold",
+                      profile.dailyNewWords === n ? "border-accent bg-accent-soft text-accent" : "border-line",
                     )}
                   >
                     {n}
@@ -159,8 +159,8 @@ export default function SettingsPage() {
                     key={n}
                     onClick={() => update({ dailyReviewLimit: n })}
                     className={clsx(
-                      "h-11 rounded-xl border font-semibold",
-                      profile.dailyReviewLimit === n ? "border-ink bg-ink text-paper" : "border-line",
+                      "h-11 rounded-lg border font-semibold",
+                      profile.dailyReviewLimit === n ? "border-accent bg-accent-soft text-accent" : "border-line",
                     )}
                   >
                     {n}

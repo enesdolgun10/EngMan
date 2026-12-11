@@ -1,18 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/fraunces";
-import "@fontsource-variable/fraunces/wght-italic.css";
-import "@fontsource-variable/manrope";
+import "@fontsource-variable/mona-sans/standard.css";
+import "@fontsource-variable/mona-sans/standard-italic.css";
 import "./globals.css";
 import { SyncProvider } from "@/components/SyncProvider";
 
 export const metadata: Metadata = {
-  title: "EngMan — Kendi alanında İngilizce",
+  title: "EngMan: kendi alanında İngilizce",
   description: "İlgi alanına göre seçilen kelimelerle, her gün kısa ve akıllı tekrarlarla İngilizce öğren.",
   manifest: "/manifest.json",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f6f2ea",
+  themeColor: "#f3f5f9",
   width: "device-width",
   initialScale: 1,
 };

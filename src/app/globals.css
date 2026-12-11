@@ -1,22 +1,31 @@
 @import "tailwindcss";
 
+/*
+ * EngMan görsel kimliği: "kalem ve fosforlu"
+ * Çalışan birinin defteri — soğuk beyaz kâğıt, tükenmez mavisi, öğrenilen
+ * kelimenin altında fosforlu iz, yanlışta kırmızı kalem.
+ * Fosforlu yalnızca kelimeler için kullanılır (hedef kelime, doğru cevap,
+ * bilinen kelime); başka yerde süs olarak kullanılmaz.
+ */
 @theme {
-  --color-paper: #f6f2ea;
-  --color-card: #fffdf8;
-  --color-ink: #1d1b18;
-  --color-muted: #6f6a61;
-  --color-line: #e4ddd0;
-  --color-accent: #d9480f;
-  --color-accent-soft: #fde7dc;
-  --color-good: #2f7d4f;
-  --color-good-soft: #e1f2e7;
-  --color-bad: #c0392b;
-  --color-bad-soft: #fbe3e0;
-  --color-warn: #b7791f;
-  --color-warn-soft: #fbf0d9;
+  --color-paper: #f3f5f9;
+  --color-card: #ffffff;
+  --color-ink: #18213f;
+  --color-muted: #5f6782;
+  --color-line: #d8dde8;
+  --color-accent: #2438b0; /* tükenmez mavisi */
+  --color-accent-soft: #e6eafb;
+  --color-marker: #f2ec3a; /* fosforlu */
+  --color-marker-soft: #f8f5b8;
+  --color-good: #18805a;
+  --color-good-soft: #e0f2ea;
+  --color-bad: #d2352b; /* kırmızı kalem */
+  --color-bad-soft: #fbe7e5;
+  --color-warn: #a36400;
+  --color-warn-soft: #fbf0d6;
 
-  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-sans: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 html,
@@ -30,23 +39,75 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-::selection {
-  background: var(--color-accent-soft);
+/* Başlıklar ve kelimeler: aynı ailenin geniş kesimi */
+.font-display {
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
 }
 
-@keyframes pop-in {
+/* Mona Sans'ın sabit genişlikli rakamlarında sıfır noktalı; bu yüzden yalnızca
+   değişen sayılarda kayma olmasın diye hizalama gerekirken kullanılır. */
+.tnum {
+  font-variant-numeric: normal;
+}
+
+::selection {
+  background: var(--color-marker-soft);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Fosforlu iz: satırın alt üçte ikisi, uçları hafif yamuk */
+.marker {
+  background-image: linear-gradient(
+    100deg,
+    transparent 0.15em,
+    var(--color-marker) 0.25em,
+    var(--color-marker) calc(100% - 0.3em),
+    transparent calc(100% - 0.1em)
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 68%;
+  background-position: 0 78%;
+  padding: 0 0.2em;
+  margin: 0 -0.1em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Cevaptan sonra izin soldan sağa çekilmesi (tek hareketli an) */
+.marker-draw {
+  animation: marker-draw 420ms cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+
+@keyframes marker-draw {
   from {
-    opacity: 0;
-    transform: translateY(6px) scale(0.99);
+    background-size: 0% 68%;
   }
   to {
-    opacity: 1;
-    transform: none;
+    background-size: 100% 68%;
   }
 }
 
+/* Kırmızı kalem: yanlış seçimin üstü çizilir */
+.redpen {
+  text-decoration-line: line-through;
+  text-decoration-color: var(--color-bad);
+  text-decoration-thickness: 2px;
+}
+
+/* Sayfa geçişi: kısa bir solma; kayma yok */
 .pop-in {
-  animation: pop-in 220ms ease-out both;
+  animation: fade-in 160ms ease-out both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
 }
 
 @keyframes shake {
@@ -55,13 +116,21 @@ body {
     transform: translateX(0);
   }
   25% {
-    transform: translateX(-5px);
+    transform: translateX(-4px);
   }
   75% {
-    transform: translateX(5px);
+    transform: translateX(4px);
   }
 }
 
 .shake {
-  animation: shake 240ms ease-in-out;
+  animation: shake 220ms ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marker-draw,
+  .pop-in,
+  .shake {
+    animation: none;
+  }
 }

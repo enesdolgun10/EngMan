@@ -17,6 +17,15 @@ const NAV = [
   { href: "/ayarlar", label: "Ayarlar", icon: Settings },
 ];
 
+/** Logo: fosforlu izle işaretlenmiş bir kelime. */
+export function Logo({ className }: { className?: string }) {
+  return (
+    <span className={clsx("font-display text-2xl font-extrabold leading-none", className)}>
+      <span className="marker">EngMan</span>
+    </span>
+  );
+}
+
 export function AppShell({ children }: { children: React.ReactNode }) {
   const hydrated = useHydrated();
   const profile = useStore((s) => s.profile);
@@ -38,29 +47,32 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="mx-auto flex min-h-dvh max-w-6xl">
       {/* Masaüstü yan menü */}
-      <aside className="sticky top-0 hidden h-dvh w-56 shrink-0 flex-col border-r border-line px-4 py-6 md:flex">
-        <Link href="/bugun" className="mb-8 px-2 font-display text-2xl font-semibold">
-          Eng<span className="text-accent">Man</span>
+      <aside className="sticky top-0 hidden h-dvh w-56 shrink-0 flex-col border-r border-line px-5 py-7 md:flex">
+        <Link href="/bugun" className="mb-10 self-start">
+          <Logo />
         </Link>
-        <nav className="flex flex-col gap-1">
-          {NAV.map(({ href, label, icon: Icon }) => (
-            <Link
-              key={href}
-              href={href}
-              className={clsx(
-                "flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium transition",
-                pathname.startsWith(href) ? "bg-ink text-paper" : "text-muted hover:bg-ink/5 hover:text-ink",
-              )}
-            >
-              <Icon size={18} /> {label}
-            </Link>
-          ))}
+        <nav className="-mx-2 flex flex-col gap-0.5">
+          {NAV.map(({ href, label, icon: Icon }) => {
+            const active = pathname.startsWith(href);
+            return (
+              <Link
+                key={href}
+                href={href}
+                aria-current={active ? "page" : undefined}
+                className={clsx(
+                  "flex items-center gap-3 rounded-md px-2 py-2 transition-colors",
+                  active ? "bg-accent-soft font-semibold text-accent" : "text-muted hover:text-ink",
+                )}
+              >
+                <Icon size={18} strokeWidth={active ? 2.25 : 1.75} /> {label}
+              </Link>
+            );
+          })}
         </nav>
-        <div className="mt-auto rounded-xl border border-line bg-card p-3 text-sm">
+        <div className="mt-auto text-sm">
           <div className="font-semibold">{profile.name}</div>
-          <div className="text-muted">
-            {profile.level} · 🔥 {streak} gün seri
-          </div>
+          <div className="text-muted">{profile.level} seviyesi</div>
+          <div className="text-muted">{streak > 0 ? `${streak} günlük seri` : "Seri henüz başlamadı"}</div>
           <SyncBadge />
         </div>
       </aside>
@@ -69,14 +81,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Mobil alt menü (ileride mobil uygulamayla aynı yapı) */}
       {!focus && (
-        <nav className="fixed inset-x-0 bottom-0 z-20 flex border-t border-line bg-card/95 backdrop-blur md:hidden">
+        <nav className="fixed inset-x-0 bottom-0 z-20 flex border-t border-line bg-card pb-[env(safe-area-inset-bottom)] md:hidden">
           {NAV.map(({ href, label, icon: Icon }) => (
             <Link
               key={href}
               href={href}
               className={clsx(
-                "flex flex-1 flex-col items-center gap-0.5 py-2.5 text-[11px] font-medium",
-                pathname.startsWith(href) ? "text-accent" : "text-muted",
+                "flex flex-1 flex-col items-center gap-1 py-2.5 text-[11px]",
+                pathname.startsWith(href) ? "font-semibold text-accent" : "text-muted",
               )}
             >
               <Icon size={20} />

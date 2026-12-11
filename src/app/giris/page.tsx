@@ -3,6 +3,7 @@
 import clsx from "clsx";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import Link from "next/link";
+import { Logo } from "@/components/AppShell";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui";
@@ -128,20 +129,20 @@ export default function LoginPage() {
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col px-5 py-8">
-      <Link href="/" className="font-display text-2xl font-semibold">
-        Eng<span className="text-accent">Man</span>
+      <Link href="/" className="self-start">
+        <Logo />
       </Link>
 
       <div className="pop-in my-auto py-10" key={mode}>
         {status === "disabled" ? (
-          <p className="rounded-xl border border-line bg-card p-4 text-muted">
+          <p className="rounded-lg border border-line bg-card p-4 text-muted">
             Hesap sistemi bu kurulumda ayarlı değil (Supabase ortam değişkenleri eksik). Uygulamayı misafir olarak
             kullanabilirsin.
           </p>
         ) : (
           <>
             {mode !== "forgot" && (
-              <div className="mb-8 grid grid-cols-2 rounded-xl border border-line bg-card p-1">
+              <div className="mb-8 grid grid-cols-2 rounded-lg border border-line bg-card p-1">
                 {(["login", "signup"] as const).map((m) => (
                   <button
                     key={m}
@@ -149,7 +150,7 @@ export default function LoginPage() {
                     onClick={() => switchMode(m)}
                     className={clsx(
                       "h-10 rounded-lg font-semibold transition",
-                      mode === m ? "bg-ink text-paper" : "text-muted hover:text-ink",
+                      mode === m ? "bg-accent text-white" : "text-muted hover:text-ink",
                     )}
                   >
                     {m === "login" ? "Giriş yap" : "Kayıt ol"}
@@ -158,11 +159,11 @@ export default function LoginPage() {
               </div>
             )}
 
-            <h1 className="font-display text-3xl font-semibold tracking-tight">{t.title}</h1>
+            <h1 className="font-display text-3xl font-extrabold">{t.title}</h1>
             <p className="mt-2 text-muted">{t.sub}</p>
 
             {mode === "signup" && hasLocalProfile && (
-              <p className="mt-4 rounded-xl bg-good-soft p-3 text-sm text-good">
+              <p className="mt-4 rounded-lg bg-good-soft p-3 text-sm text-good">
                 Bu cihazda misafir olarak yaptığın çalışma yeni hesabına aktarılacak.
               </p>
             )}
@@ -177,7 +178,7 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="ornek@mail.com"
-                  className="mt-1 h-12 w-full rounded-xl border border-line bg-card px-4 outline-none focus:border-ink"
+                  className="mt-1 h-12 w-full rounded-lg border border-line bg-card px-4 outline-none focus:border-accent"
                 />
               </label>
 
@@ -200,7 +201,7 @@ export default function LoginPage() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder={mode === "signup" ? "En az 6 karakter" : ""}
-                      className="h-12 w-full rounded-xl border border-line bg-card px-4 pr-12 outline-none focus:border-ink"
+                      className="h-12 w-full rounded-lg border border-line bg-card px-4 pr-12 outline-none focus:border-accent"
                     />
                     <button
                       type="button"
@@ -214,8 +215,8 @@ export default function LoginPage() {
                 </label>
               )}
 
-              {error && <p className="rounded-xl bg-bad-soft p-3 text-sm text-bad">{error}</p>}
-              {info && <p className="rounded-xl bg-good-soft p-3 text-sm text-good">{info}</p>}
+              {error && <p className="rounded-lg bg-bad-soft p-3 text-sm text-bad">{error}</p>}
+              {info && <p className="rounded-lg bg-good-soft p-3 text-sm text-good">{info}</p>}
 
               <Button type="submit" size="lg" className="w-full" disabled={busy}>
                 {busy && <Loader2 className="animate-spin" size={18} />} {t.cta}

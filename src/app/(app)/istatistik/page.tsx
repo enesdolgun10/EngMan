@@ -69,7 +69,7 @@ export default function StatsPage() {
           { k: "Toplam XP", v: data.totalXp },
         ].map((s) => (
           <Card key={s.k}>
-            <div className="font-display text-3xl font-semibold">{s.v}</div>
+            <div className="font-display text-3xl font-extrabold">{s.v}</div>
             <div className="text-sm text-muted">{s.k}</div>
           </Card>
         ))}
@@ -79,17 +79,17 @@ export default function StatsPage() {
         <Card>
           <h3 className="font-bold">Son 14 gün</h3>
           <p className="text-sm text-muted">
-            Cevap sayısı · genel doğruluk %{data.answered ? Math.round((data.correct / data.answered) * 100) : 0}
+            Cevap sayısı, genel doğruluk %{data.answered ? Math.round((data.correct / data.answered) * 100) : 0}
           </p>
           <div className="mt-4 flex h-36 items-end gap-1.5">
             {data.last14.map((d, i) => (
               <div key={i} className="group relative flex flex-1 flex-col items-center gap-1">
                 <div
-                  className="w-full rounded-md bg-ink/80 transition group-hover:bg-accent"
+                  className="w-full rounded-sm bg-accent/70 transition group-hover:bg-accent"
                   style={{ height: `${Math.max(3, (d.answered / maxDay) * 110)}px`, opacity: d.answered ? 1 : 0.15 }}
                 />
                 <span className="pointer-events-none absolute -top-6 hidden whitespace-nowrap rounded bg-ink px-1.5 py-0.5 text-[11px] text-paper group-hover:block">
-                  {d.label}: {d.answered} · %{Math.round(d.acc * 100)}
+                  {d.label}: {d.answered} cevap, %{Math.round(d.acc * 100)} doğru
                 </span>
               </div>
             ))}
@@ -132,13 +132,12 @@ export default function StatsPage() {
             {data.byCat.map(({ c, n, avg, acc }) => (
               <div key={c.id}>
                 <div className="mb-1 flex items-center gap-2 text-sm">
-                  <span>{c.emoji}</span>
                   <span className="flex-1 font-semibold">
                     {c.label}
                     {profile.interests.includes(c.id) && <span className="ml-1.5 text-xs font-normal text-accent">ilgi alanı</span>}
                   </span>
                   <span className="text-muted">
-                    {n} kelime{acc !== null && ` · %${Math.round(acc * 100)} doğru`}
+                    {n} kelime{acc !== null && `, %${Math.round(acc * 100)} doğru`}
                   </span>
                 </div>
                 <MasteryBar value={avg} />

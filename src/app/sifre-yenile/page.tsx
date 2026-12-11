@@ -2,6 +2,7 @@
 
 import { Loader2 } from "lucide-react";
 import Link from "next/link";
+import { Logo } from "@/components/AppShell";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui";
@@ -38,11 +39,11 @@ export default function ResetPasswordPage() {
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col px-5 py-8">
-      <Link href="/" className="font-display text-2xl font-semibold">
-        Eng<span className="text-accent">Man</span>
+      <Link href="/" className="self-start">
+        <Logo />
       </Link>
       <div className="pop-in my-auto py-10">
-        <h1 className="font-display text-3xl font-semibold tracking-tight">Yeni şifre belirle</h1>
+        <h1 className="font-display text-3xl font-extrabold">Yeni şifre belirle</h1>
         {status === "loading" ? (
           <p className="mt-4 flex items-center gap-2 text-muted">
             <Loader2 className="animate-spin" size={18} /> Bağlantı kontrol ediliyor…
@@ -64,9 +65,9 @@ export default function ResetPasswordPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="En az 6 karakter"
-              className="h-12 w-full rounded-xl border border-line bg-card px-4 outline-none focus:border-ink"
+              className="h-12 w-full rounded-lg border border-line bg-card px-4 outline-none focus:border-accent"
             />
-            {error && <p className="rounded-xl bg-bad-soft p-3 text-sm text-bad">{error}</p>}
+            {error && <p className="rounded-lg bg-bad-soft p-3 text-sm text-bad">{error}</p>}
             <Button type="submit" size="lg" className="w-full" disabled={busy}>
               {busy && <Loader2 className="animate-spin" size={18} />} Şifreyi kaydet
             </Button>

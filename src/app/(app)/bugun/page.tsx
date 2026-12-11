@@ -1,12 +1,12 @@
 "use client";
 
-import { ArrowRight, Flame, Sparkles, Target } from "lucide-react";
+import clsx from "clsx";
 import Link from "next/link";
 import { useEffect, useMemo } from "react";
 import { getCategory } from "@/core/data/categories";
 import { DAY, dayKey, getWord, startOfDay, statusOf } from "@/core/engine";
 import { GuestBanner } from "@/components/Account";
-import { Card, MasteryBar, PageTitle, Pill } from "@/components/ui";
+import { buttonClass, MasteryBar, masteryColor } from "@/components/ui";
 import { todayQueue } from "@/lib/session";
 import { currentStreak } from "@/lib/stats";
 import { useStore } from "@/lib/store";
@@ -63,132 +63,121 @@ export default function Today() {
   const maxF = Math.max(1, ...forecast.map((f) => f.n));
 
   const interestNew = newIds.filter((id) => profile.interests.includes(getWord(id)?.category ?? "")).length;
+  const accuracy = today?.answered ? Math.round((today.correct / today.answered) * 100) : null;
+  const list = [...reviewIds.map((id) => ({ id, isNew: false })), ...newIds.map((id) => ({ id, isNew: true }))];
+  const shown = list.slice(0, 12);
 
   return (
     <div className="pop-in">
       <GuestBanner />
-      <PageTitle title={`${greeting()}, ${profile.name}`} subtitle="Bugünkü turun hazır." />
+      <p className="text-muted">
+        {greeting()}, {profile.name}
+      </p>
 
-      <div className="grid gap-4 lg:grid-cols-3">
-        <Card className="relative overflow-hidden !bg-ink p-6 text-paper lg:col-span-2">
-          <div className="text-sm font-semibold uppercase tracking-widest text-paper/60">Bugünkü tur</div>
+      <div className="mt-2 grid gap-12 lg:grid-cols-[minmax(0,1fr)_260px]">
+        <section>
           {total > 0 ? (
             <>
-              <div className="mt-3 font-display text-5xl font-semibold">{total} kelime</div>
-              <div className="mt-2 text-paper/70">
-                {reviewIds.length} tekrar · {newIds.length} yeni
-                {newIds.length > 0 && (
-                  <>
-                    {" "}
-                    ({interestNew} ilgi alanından, {newIds.length - interestNew} alan dışından)
-                  </>
-                )}
-              </div>
-              <Link
-                href="/calis"
-                className="mt-6 inline-flex h-12 items-center gap-2 rounded-xl bg-accent px-6 font-semibold text-white hover:bg-accent/90"
-              >
-                Başla <ArrowRight size={18} />
+              <h1 className="font-display text-4xl font-extrabold md:text-5xl">Bugün {total} kelime</h1>
+              <p className="mt-3 max-w-prose text-muted">
+                {reviewIds.length > 0 && `${reviewIds.length} kelimenin tekrar zamanı geldi. `}
+                {newIds.length > 0 &&
+                  `${newIds.length} yeni kelime var: ${interestNew} tanesi senin alanlarından, ${newIds.length - interestNew} tanesi alan dışından.`}
+              </p>
+              <Link href="/calis" className={clsx(buttonClass("primary", "lg"), "mt-6 w-full sm:w-auto")}>
+                Çalışmaya başla
               </Link>
+
+              <ul className="mt-10 border-t border-line">
+                {shown.map(({ id, isNew }) => {
+                  const w = getWord(id);
+                  if (!w) return null;
+                  const p = progress[id];
+                  return (
+                    <li key={id} className="flex items-center gap-4 border-b border-line py-3">
+                      {/* Henüz görülmemiş yeni kelimeler sürpriz kalsın diye bulanık */}
+                      <span className={isNew && !p ? "select-none text-lg font-semibold blur-[6px]" : "text-lg font-semibold"} aria-hidden={isNew && !p}>
+                        {w.word}
+                      </span>
+                      <span className="text-sm text-muted">{getCategory(w.category).label}</span>
+                      <span className="ml-auto flex items-center gap-3">
+                        {isNew ? (
+                          <span className="text-sm font-semibold text-accent">yeni</span>
+                        ) : (
+                          <span className="w-20">
+                            <MasteryBar value={p?.mastery ?? 0} />
+                          </span>
+                        )}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+              {list.length > shown.length && <p className="mt-3 text-sm text-muted">ve {list.length - shown.length} kelime daha</p>}
+
             </>
           ) : (
             <>
-              <div className="mt-3 font-display text-4xl font-semibold">Bugünlük tamam! 🎉</div>
-              <div className="mt-2 text-paper/70">Yarın yeni kelimeler ve tekrarlar seni bekliyor.</div>
-              <Link
-                href="/calis?mod=ekstra"
-                className="mt-6 inline-flex h-12 items-center gap-2 rounded-xl border border-paper/30 px-6 font-semibold hover:bg-paper/10"
-              >
-                Ekstra pratik yap <Sparkles size={18} />
+              <h1 className="font-display text-4xl font-extrabold md:text-5xl">Bugünlük bitti</h1>
+              <p className="mt-3 max-w-prose text-muted">
+                Bugünün tekrarlarını ve yeni kelimelerini tamamladın. Yarın sıradakiler hazır olacak. İstersen en zayıf kelimelerinle
+                ek pratik yapabilirsin.
+              </p>
+              <Link href="/calis?mod=ekstra" className={clsx(buttonClass("secondary", "lg"), "mt-8")}>
+                Zayıf kelimelerle pratik yap
               </Link>
             </>
           )}
-        </Card>
+        </section>
 
-        <div className="grid gap-4">
-          <Card className="flex items-center gap-4">
-            <div className="grid size-12 place-items-center rounded-xl bg-accent-soft text-accent">
-              <Flame />
+        <aside className="space-y-10">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-1">
+            <div>
+              <dt className="text-sm text-muted">Seri</dt>
+              <dd className="font-display text-2xl font-extrabold tnum">{streak} gün</dd>
             </div>
             <div>
-              <div className="font-display text-2xl font-semibold">{streak} gün</div>
-              <div className="text-sm text-muted">Çalışma serisi</div>
+              <dt className="text-sm text-muted">Bugün cevapladığın</dt>
+              <dd className="font-display text-2xl font-extrabold tnum">
+                {today?.answered ?? 0}
+                {accuracy !== null && <span className="ml-2 text-base font-semibold text-muted">%{accuracy} doğru</span>}
+              </dd>
             </div>
-          </Card>
-          <Card className="flex items-center gap-4">
-            <div className="grid size-12 place-items-center rounded-xl bg-good-soft text-good">
-              <Target />
-            </div>
-            <div>
-              <div className="font-display text-2xl font-semibold">
-                {today?.answered ?? 0} <span className="text-base text-muted">cevap</span>
-              </div>
-              <div className="text-sm text-muted">
-                Bugün · %{today?.answered ? Math.round((today.correct / today.answered) * 100) : 0} doğru ·{" "}
-                {today?.xp ?? 0} XP
-              </div>
-            </div>
-          </Card>
-        </div>
-      </div>
+          </dl>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-3">
-        <Card>
-          <h3 className="font-bold">Kelime dağarcığın</h3>
-          <div className="mt-4 space-y-3">
-            {[
-              { k: "Öğreniliyor", v: counts.learning, c: "bg-accent" },
-              { k: "Pekiştiriliyor", v: counts.reviewing, c: "bg-warn" },
-              { k: "Öğrenildi", v: counts.mastered, c: "bg-good" },
-            ].map((r) => (
-              <div key={r.k} className="flex items-center gap-3">
-                <span className={`size-2.5 rounded-full ${r.c}`} />
-                <span className="flex-1 text-muted">{r.k}</span>
-                <span className="font-semibold">{r.v}</span>
-              </div>
-            ))}
-          </div>
-        </Card>
-
-        <Card>
-          <h3 className="font-bold">Önümüzdeki 7 gün</h3>
-          <p className="text-sm text-muted">Tekrar edilecek kelime sayısı</p>
-          <div className="mt-4 flex h-28 items-end gap-2">
-            {forecast.map((f, i) => (
-              <div key={i} className="flex flex-1 flex-col items-center gap-1">
-                <span className="text-xs font-semibold">{f.n || ""}</span>
-                <div
-                  className={i === 0 ? "w-full rounded-md bg-accent" : "w-full rounded-md bg-ink/15"}
-                  style={{ height: `${Math.max(4, (f.n / maxF) * 80)}px` }}
-                />
-                <span className="text-[11px] text-muted">{f.label}</span>
-              </div>
-            ))}
-          </div>
-        </Card>
-
-        <Card>
-          <h3 className="font-bold">Bugünün yeni kelimeleri</h3>
-          <div className="mt-3 space-y-2.5">
-            {planIds.length === 0 && <p className="text-sm text-muted">Bugün yeni kelime planlanmadı.</p>}
-            {planIds.slice(0, 6).map((id) => {
-              const w = getWord(id);
-              if (!w) return null;
-              const p = progress[id];
-              return (
-                <div key={id} className="flex items-center gap-2">
-                  <span className="text-lg">{getCategory(w.category).emoji}</span>
-                  {/* Henüz görülmemiş kelimeler sürpriz kalsın diye bulanık */}
-                  <span className={p ? "font-semibold" : "select-none font-semibold blur-[5px]"}>{w.word}</span>
-                  <span className="ml-auto w-16">
-                    <MasteryBar value={p?.mastery ?? 0} />
-                  </span>
+          <div>
+            <h2 className="font-semibold">Kelime dağarcığın</h2>
+            <dl className="mt-3 space-y-2 text-sm">
+              {[
+                { k: "Öğreniliyor", v: counts.learning, m: 1 },
+                { k: "Pekiştiriliyor", v: counts.reviewing, m: 40 },
+                { k: "Öğrenildi", v: counts.mastered, m: 85 },
+              ].map((r) => (
+                <div key={r.k} className="flex items-center gap-3">
+                  <span className="size-2.5 rounded-full" style={{ background: masteryColor(r.m) }} />
+                  <dt className="flex-1 text-muted">{r.k}</dt>
+                  <dd className="font-semibold tnum">{r.v}</dd>
                 </div>
-              );
-            })}
-            {planIds.length > 6 && <Pill>+{planIds.length - 6} kelime daha</Pill>}
+              ))}
+            </dl>
           </div>
-        </Card>
+
+          <div>
+            <h2 className="font-semibold">Önümüzdeki 7 günün tekrarları</h2>
+            <div className="mt-4 flex h-24 items-end gap-1.5">
+              {forecast.map((f, i) => (
+                <div key={i} className="flex flex-1 flex-col items-center gap-1">
+                  <span className="text-xs font-semibold tnum">{f.n || ""}</span>
+                  <div
+                    className={i === 0 ? "w-full rounded-sm bg-accent" : "w-full rounded-sm bg-accent/20"}
+                    style={{ height: `${Math.max(3, (f.n / maxF) * 64)}px` }}
+                  />
+                  <span className="text-[11px] text-muted">{f.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </aside>
       </div>
     </div>
   );

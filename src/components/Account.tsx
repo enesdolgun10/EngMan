@@ -26,7 +26,7 @@ export function SyncBadge() {
   if (status === "guest") {
     return (
       <Link href="/giris" className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline">
-        <CloudOff size={13} /> Misafir · kaydetmek için giriş yap
+        <CloudOff size={13} /> Kaydetmek için giriş yap
       </Link>
     );
   }
@@ -37,7 +37,7 @@ export function SyncBadge() {
           <Loader2 size={13} className="animate-spin" /> Eşitleniyor…
         </>
       ) : sync.status === "error" ? (
-        <span className="text-bad">⚠ Eşitlenemedi</span>
+        <span className="text-bad">Eşitlenemedi</span>
       ) : sync.status === "offline" ? (
         <>
           <CloudOff size={13} /> Çevrimdışı
@@ -58,11 +58,11 @@ export function GuestBanner() {
   return (
     <Link
       href="/giris"
-      className="mb-4 flex items-center gap-3 rounded-2xl border border-accent/30 bg-accent-soft p-3.5 text-sm md:hidden"
+      className="mb-6 flex items-center gap-3 rounded-md border border-line bg-card p-3.5 text-sm md:hidden"
     >
       <CloudOff size={18} className="shrink-0 text-accent" />
       <span>
-        İlerlemen sadece bu cihazda. <b className="text-accent">Kaybolmaması için hesap oluştur →</b>
+        İlerlemen sadece bu cihazda. <b className="text-accent">Kaybolmaması için hesap oluştur</b>
       </span>
     </Link>
   );
@@ -92,7 +92,7 @@ export function AccountCard() {
         <div className="mt-4 flex flex-wrap gap-2">
           <Link
             href="/giris"
-            className="inline-flex h-11 items-center rounded-xl bg-ink px-5 font-semibold text-paper hover:bg-ink/85"
+            className="inline-flex h-11 items-center rounded-lg bg-accent px-5 font-semibold text-white hover:bg-[#1b2b8f]"
           >
             Giriş yap / Kayıt ol
           </Link>
@@ -120,7 +120,7 @@ export function AccountCard() {
           </>
         ) : (
           <>
-            <Cloud size={15} className="text-good" /> Bulutta kayıtlı · {ago(sync.lastSyncedAt, now)}
+            <Cloud size={15} className="text-good" /> Bulutta kayıtlı, {ago(sync.lastSyncedAt, now)}
           </>
         )}
       </div>

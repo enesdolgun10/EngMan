@@ -62,7 +62,7 @@ export default function WordsPage() {
     <div className="pop-in">
       <PageTitle
         title="Kelimeler"
-        subtitle={`${Object.values(progress).filter((p) => !p.suspended).length} kelime listende · havuzda ${WORDS.length} kelime`}
+        subtitle={`${Object.values(progress).filter((p) => !p.suspended).length} kelime listende, havuzda ${WORDS.length} kelime var`}
       />
 
       <div className="mb-4 flex flex-wrap gap-2">
@@ -72,7 +72,7 @@ export default function WordsPage() {
             onClick={() => setFilter(f.id)}
             className={clsx(
               "rounded-full border px-4 py-1.5 text-sm font-semibold",
-              filter === f.id ? "border-ink bg-ink text-paper" : "border-line bg-card text-muted hover:text-ink",
+              filter === f.id ? "border-accent bg-accent-soft text-accent" : "border-line bg-card text-muted hover:text-ink",
             )}
           >
             {f.label}
@@ -81,7 +81,7 @@ export default function WordsPage() {
       </div>
 
       <div className="mb-5 flex flex-col gap-2 sm:flex-row">
-        <label className="flex h-11 flex-1 items-center gap-2 rounded-xl border border-line bg-card px-3">
+        <label className="flex h-11 flex-1 items-center gap-2 rounded-lg border border-line bg-card px-3">
           <Search size={18} className="text-muted" />
           <input
             value={q}
@@ -93,36 +93,33 @@ export default function WordsPage() {
         <select
           value={cat}
           onChange={(e) => setCat(e.target.value)}
-          className="h-11 rounded-xl border border-line bg-card px-3 font-medium"
+          className="h-11 rounded-lg border border-line bg-card px-3 font-medium"
         >
           <option value="all">Tüm alanlar</option>
           {ALL_CATEGORIES.map((c) => (
             <option key={c.id} value={c.id}>
-              {c.emoji} {c.label}
+              {c.label}
             </option>
           ))}
         </select>
       </div>
 
       {list.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-line p-10 text-center text-muted">
+        <div className="rounded-md border border-dashed border-line p-10 text-center text-muted">
           {filter === "mine" ? "Henüz kelime yok. Bugünkü turu başlatınca kelimeler burada görünecek." : "Bu filtrede kelime yok."}
         </div>
       ) : (
-        <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
+        <div className="divide-y divide-line overflow-hidden rounded-md border border-line bg-card">
           {list.slice(0, 200).map((w) => {
             const p = progress[w.id];
             const c = getCategory(w.category);
             return (
               <div key={w.id} className="group flex items-center gap-3 px-4 py-3">
-                <span className="text-xl" title={c.label}>
-                  {c.emoji}
-                </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-semibold">{w.word}</span>
                     <span className="text-xs text-muted">
-                      {POS_LABEL[w.pos]} · {w.level}
+                      <i>{POS_LABEL[w.pos]}</i> {w.level} <span className="ml-1">{c.label}</span>
                     </span>
                     {p?.known && <Pill className="!py-0">biliyordum</Pill>}
                   </div>
@@ -173,7 +170,7 @@ function IconBtn({ label, children, ...props }: React.ButtonHTMLAttributes<HTMLB
     <button
       title={label}
       aria-label={label}
-      className="rounded-lg p-2 text-muted transition hover:bg-ink/5 hover:text-ink disabled:opacity-30"
+      className="rounded-lg p-2 text-muted transition hover:bg-accent-soft hover:text-ink disabled:opacity-30"
       {...props}
     >
       {children}
