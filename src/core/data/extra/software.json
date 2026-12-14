@@ -377,6 +377,22 @@
     "significant|adj|B2|önemli / kayda değer|We noticed a significant improvement after tuning the internal model parameters.",
     "potential|adj|B2|potansiyel|We are identifying potential risks associated with using open source training libraries.",
     "find|v|A1|bulmak|Can you find a way to make this model run more efficiently?",
-    "simple|adj|A1|basit|A simple model is often better than a complex one for production."
+    "simple|adj|A1|basit|A simple model is often better than a complex one for production.",
+    "collaborate|v|B1|iş birliği yapmak|We need to collaborate closely with the design team on this feature.",
+    "agenda|n|B1|gündem|Please review the agenda before we start the weekly sync meeting.",
+    "clarify|v|B2|netleştirmek / açıklığa kavuşturmak|Could you clarify the requirements for this specific user story again?",
+    "proposal|n|B2|teklif / öneri|The team presented a new proposal to improve our internal documentation.",
+    "consensus|n|C1|fikir birliği / uzlaşı|It is difficult to reach a consensus on which tool we should adopt.",
+    "outcome|n|B2|sonuç / çıktı|The expected outcome of this meeting is a clear action plan.",
+    "overlap|n|B2|çakışma|There is some overlap between the responsibilities of these two teams.",
+    "incentive|n|C1|teşvik|The company offers an incentive for employees who learn new technologies.",
+    "accountable|adj|C1|sorumlu / hesap verebilir|Every team lead is held accountable for the delivery of their module.",
+    "align|v|B2|hizalamak / uyumlu hale getirmek|We need to align our technical goals with the company strategy.",
+    "strategy|n|B2|strateji|Our long-term strategy involves moving everything to the cloud soon.",
+    "transparent|adj|B2|şeffaf|Being transparent about our mistakes helps us build trust as a team.",
+    "iterate|v|C1|yinelemek / döngüsel geliştirmek|We will iterate on the prototype based on the customer responses.",
+    "implementation|n|B2|uygulama / hayata geçirme|The implementation of the new policy will start on Monday morning.",
+    "overview|n|B1|genel bakış|This document provides a high-level overview of our current infrastructure.",
+    "documentation|n|B1|belgeleme / dokümantasyon|Please update the technical documentation before you finish your task."
   ]
 }
