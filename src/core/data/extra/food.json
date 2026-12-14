@@ -161,6 +161,19 @@
     "stale|adj|B2|bayat|Store the bread properly so it does not become stale.",
     "crumbly|adj|B2|dağılan / ufalanan|Shortbread cookies naturally have a very crumbly texture.",
     "elastic|adj|B2|elastik|The gluten network makes the pizza dough wonderfully elastic.",
-    "stretchy|adj|B2|uzayan|Pull the sweet dough to test if it is stretchy."
+    "stretchy|adj|B2|uzayan|Pull the sweet dough to test if it is stretchy.",
+    "bowl|n|A1|kase|Place the mixing bowl on the clean counter.",
+    "butter|n|A1|tereyağı|Soften the butter before mixing it into the batter.",
+    "egg|n|A1|yumurta|Add one large egg to the dry ingredients.",
+    "brown|adj|A2|kahverengi|Bake the cookies until they turn light brown.",
+    "sugar|n|A1|şeker|Measure the white sugar with a digital scale.",
+    "spoon|n|A1|kaşık|Use a wooden spoon to mix the cream.",
+    "milk|n|A1|süt|Warm the milk slightly before adding the yeast.",
+    "brown sugar|n|B1|esmer şeker|Pack the brown sugar tightly into the measuring cup.",
+    "cocoa|n|B1|kakao|Sift the cocoa powder to remove any lumps.",
+    "water|n|A1|su|Pour warm water into the mixing bowl slowly.",
+    "syrup|n|B1|şurup / şerbet|Brush the hot cake layers with sugar syrup.",
+    "fill|v|A2|doldurmak|Fill the pastry bag with vanilla buttercream.",
+    "cocoa powder|n|B1|kakao tozu|Add unsweetened cocoa powder to the chocolate cake."
   ]
 }
