@@ -68,6 +68,7 @@ body {
 
 /* Fosforlu iz: satırın alt üçte ikisi, uçları hafif yamuk */
 .marker {
+  background-color: transparent; /* <mark> etiketinin tarayıcı sarısını kapat */
   background-image: linear-gradient(
     100deg,
     transparent 0.15em,

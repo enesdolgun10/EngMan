@@ -246,7 +246,9 @@ export function pickNewWords(
   exclude: Set<string> = new Set(),
 ): string[] {
   const rand = rng(seed);
-  const available = WORDS.filter((w) => !progress[w.id] && !exclude.has(w.id));
+  // Aynı kelime başka bir alanda çalışılıyorsa yeniden "yeni" diye sorulmasın
+  const knownText = new Set([...Object.keys(progress), ...exclude].map((id) => id.slice(id.indexOf(":") + 1)));
+  const available = WORDS.filter((w) => !knownText.has(w.word));
   const taken = new Set<string>();
   const result: string[] = [];
 
@@ -311,7 +313,8 @@ export function reviewPriority(p: WordProgress, now: number): number {
 export function dueWords(progress: Record<string, WordProgress>, now: number): WordProgress[] {
   const limit = endOfDay(now);
   return Object.values(progress)
-    .filter((p) => !p.suspended && p.due <= limit && p.introducedAt < startOfDay(now) + DAY)
+    // Alanı henüz yüklenmemiş kelime sorulamaz
+    .filter((p) => WORDS_BY_ID.has(p.wordId) && !p.suspended && p.due <= limit && p.introducedAt < startOfDay(now) + DAY)
     .sort((a, b) => reviewPriority(b, now) - reviewPriority(a, now));
 }
 

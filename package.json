@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "node --experimental-strip-types --test src/core/*.test.ts",
     "keepalive": "node --env-file=.env.local scripts/keepalive.mjs",
-    "words": "node --experimental-strip-types --env-file=.env.local scripts/words/generate.mjs"
+    "words": "node --experimental-strip-types --env-file=.env.local scripts/words/generate.mjs",
+    "words:daily": "node --experimental-strip-types --env-file=.env.local scripts/words/daily.mjs"
   },
   "dependencies": {
     "@fontsource-variable/mona-sans": "^5.3.1",

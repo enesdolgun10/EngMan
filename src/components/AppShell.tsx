@@ -9,6 +9,7 @@ import { SyncBadge } from "@/components/Account";
 import { WeekDots } from "@/components/charts";
 import { Avatar } from "@/components/ui";
 import { useNow } from "@/lib/use-now";
+import { useUserPool } from "@/lib/pool";
 import { useHydrated, useStore } from "@/lib/store";
 import { currentStreak } from "@/lib/stats";
 
@@ -31,6 +32,7 @@ export function Logo({ className }: { className?: string }) {
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const hydrated = useHydrated();
+  const poolReady = useUserPool(hydrated);
   const profile = useStore((s) => s.profile);
   const daily = useStore((s) => s.daily);
   const pathname = usePathname();
@@ -41,7 +43,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     if (hydrated && !profile) router.replace("/baslangic");
   }, [hydrated, profile, router]);
 
-  if (!hydrated || !profile) {
+  if (!hydrated || !profile || !poolReady) {
     return <div className="grid min-h-dvh place-items-center text-muted">Yükleniyor…</div>;
   }
 

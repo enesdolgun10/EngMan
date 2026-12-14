@@ -1,0 +1,46 @@
+# Kelime havuzunu her gün büyütür: her alana yeni kelimeler üretir, denetletir,
+# testlerden geçirir ve main'e gönderir. Vercel siteyi kendiliğinden günceller.
+#
+# Kurulum (GitHub deposunda): Settings → Secrets and variables → Actions →
+#   GEMINI_API_KEY = Google AI Studio anahtarı
+# Elle çalıştırmak için: Actions sekmesi → "Kelime havuzunu büyüt" → Run workflow.
+name: Kelime havuzunu büyüt
+
+on:
+  schedule:
+    - cron: "23 8 * * *" # her gün 11:23 (TSİ), Gemini'nin günlük kotası yenilendikten sonra
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: kelime-havuzu
+
+jobs:
+  grow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Yeni kelimeleri üret
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node --experimental-strip-types scripts/words/daily.mjs
+      - name: Havuzu denetle
+        run: npm test
+      - name: Havuza ekle
+        env:
+          # Vercel, gizli depoda yalnızca depo sahibinin commit'lerini yayına alır
+          OWNER: ${{ github.repository_owner }}
+          OWNER_ID: ${{ github.repository_owner_id }}
+        run: |
+          git config user.name "$OWNER"
+          git config user.email "$OWNER_ID+$OWNER@users.noreply.github.com"
+          git add src/core/data/extra
+          git diff --cached --quiet && exit 0
+          git commit -m "Kelime havuzuna günün kelimelerini ekle"
+          git pull --rebase origin main
+          git push origin HEAD:main

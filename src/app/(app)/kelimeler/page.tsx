@@ -2,13 +2,15 @@
 
 import clsx from "clsx";
 import { EyeOff, Plus, RotateCcw, Search, Volume2 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ALL_CATEGORIES, getCategory } from "@/core/data/categories";
+import { loadPool, POOL_TOTAL } from "@/core/data/pool";
 import { WORDS } from "@/core/data/words";
 import { STATUS_LABEL, statusOf, type WordStatus } from "@/core/engine";
 import { MasteryBar, PageTitle, Pill, POS_LABEL } from "@/components/ui";
 import { speak } from "@/lib/speech";
 import { relativeDue } from "@/lib/stats";
+import { usePoolVersion } from "@/lib/pool";
 import { useStore } from "@/lib/store";
 
 type Filter = "mine" | WordStatus | "suspended";
@@ -32,7 +34,14 @@ export default function WordsPage() {
   const [cat, setCat] = useState<string>("all");
   const [q, setQ] = useState("");
 
+  const pool = usePoolVersion();
+  // Alan seçilince o alanın kelimeleri de indirilir
+  useEffect(() => {
+    if (cat !== "all") void loadPool([cat]);
+  }, [cat]);
+
   const list = useMemo(() => {
+    void pool; // havuz büyüyünce yeniden hesapla
     const query = q.trim().toLowerCase();
     return WORDS.filter((w) => {
       const p = progress[w.id];
@@ -54,7 +63,7 @@ export default function WordsPage() {
       }
       return (pa?.due ?? 0) - (pb?.due ?? 0);
     });
-  }, [progress, filter, cat, q, profile.interests]);
+  }, [progress, filter, cat, q, profile.interests, pool]);
 
   const inPlan = new Set(plan?.newWordIds ?? []);
 
@@ -62,7 +71,7 @@ export default function WordsPage() {
     <div className="pop-in">
       <PageTitle
         title="Kelimeler"
-        subtitle={`${Object.values(progress).filter((p) => !p.suspended).length} kelime listende, havuzda ${WORDS.length} kelime var`}
+        subtitle={`${Object.values(progress).filter((p) => !p.suspended).length} kelime listende, havuzda ${POOL_TOTAL} kelime var`}
       />
 
       <div className="mb-4 flex flex-wrap gap-2">

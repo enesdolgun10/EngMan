@@ -1,11 +1,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { loadPool, neededCategories, poolCount, POOL_TOTAL } from "./data/pool.ts";
+import { EXTRA_LOADERS } from "./data/extra/index.ts";
 import { WORDS, WORDS_BY_ID } from "./data/words.ts";
 import {
   DAY, applyAnswer, buildQuestion, buildSession, checkTyped, intervalFromMastery,
   makeCloze, newProgress, pickNewWords, rng,
 } from "./engine.ts";
 import type { UserProfile, WordProgress } from "./types.ts";
+
+// Ek kelimeler dahil bütün havuz denetlensin
+assert.ok(await loadPool(Object.keys(EXTRA_LOADERS)));
 
 const profile: UserProfile = {
   name: "T", level: "B1", interests: ["software", "finance"], interestRatio: 0.7,
@@ -16,6 +21,26 @@ test("ids are unique and every example contains its word (cloze possible)", () =
   assert.equal(new Set(WORDS.map((w) => w.id)).size, WORDS.length);
   const missing = WORDS.filter((w) => !makeCloze(w)).map((w) => w.id);
   assert.deepEqual(missing, []);
+});
+
+test("pool counts match the loaded words", () => {
+  assert.equal(WORDS.length, POOL_TOTAL);
+  assert.equal(WORDS.filter((w) => w.category === "software").length, poolCount("software"));
+});
+
+test("every word row is complete", () => {
+  for (const w of WORDS) assert.ok(w.word && w.pos && w.level && w.tr && w.example, w.id);
+});
+
+test("needed categories: interests, general and studied words", () => {
+  assert.deepEqual(neededCategories(["law"], ["food:bill", "law:case"]), ["food", "general", "law"]);
+});
+
+test("a word studied in one field is not new again in another", () => {
+  const twice = WORDS.find((w) => WORDS.some((x) => x.word === w.word && x.category !== w.category));
+  if (!twice) return;
+  const ids = pickNewWords(profile, { [twice.id]: newProgress(twice.id, 0) }, WORDS.length, "dup");
+  assert.ok(!ids.some((id) => WORDS_BY_ID.get(id)!.word === twice.word));
 });
 
 test("pickNewWords respects interest ratio", () => {

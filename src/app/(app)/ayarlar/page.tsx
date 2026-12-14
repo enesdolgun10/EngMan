@@ -11,6 +11,7 @@ import { AccountCard } from "@/components/Account";
 import { Button, Card, PageTitle } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
 import { deleteCloudData } from "@/lib/sync";
+import { usePoolVersion } from "@/lib/pool";
 import { useStore } from "@/lib/store";
 
 export default function SettingsPage() {
@@ -20,6 +21,7 @@ export default function SettingsPage() {
   const router = useRouter();
   const fileRef = useRef<HTMLInputElement>(null);
   const signedIn = useAuth((s) => s.status === "signedIn");
+  usePoolVersion();
   const info = poolInfo(profile, progress);
 
   const toggleInterest = (id: string) => {

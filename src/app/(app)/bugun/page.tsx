@@ -14,6 +14,7 @@ import { Highlight, WordMeta } from "@/components/word";
 import { todayQueue } from "@/lib/session";
 import { speak } from "@/lib/speech";
 import { currentStreak, longestStreak, relativeDue } from "@/lib/stats";
+import { usePoolVersion } from "@/lib/pool";
 import { useStore } from "@/lib/store";
 import { useNow } from "@/lib/use-now";
 
@@ -46,7 +47,9 @@ export default function Today() {
   const accuracy = answered ? Math.round(((today?.correct ?? 0) / answered) * 100) : null;
   const interestNew = newIds.filter((id) => profile.interests.includes(getWord(id)?.category ?? "")).length;
 
+  const pool = usePoolVersion();
   const stats = useMemo(() => {
+    void pool; // havuz büyüyünce yeniden hesapla
     const active = Object.values(progress).filter((p) => !p.suspended);
     const counts = { learning: 0, reviewing: 0, mastered: 0 };
     for (const p of active) {
@@ -91,7 +94,7 @@ export default function Today() {
 
     const totalAnswered = Object.values(daily).reduce((s, d) => s + d.answered, 0);
     return { counts, fields, featured, forecast, totalAnswered, met: active.length };
-  }, [progress, daily, profile.interests, now]);
+  }, [progress, daily, profile.interests, now, pool]);
 
   const maxF = Math.max(1, ...stats.forecast.map((f) => f.n));
   const goal = answered + total ? answered / (answered + total) : 1;
@@ -273,7 +276,7 @@ export default function Today() {
                 </div>
                 {f.id !== "other" && f.left <= 10 && (
                   <p className="mt-1.5 text-xs text-warn">
-                    {f.left === 0 ? "Bu alandaki tüm kelimelerle tanıştın." : `Bu alanda ${f.left} yeni kelime kaldı.`}
+                    {f.left === 0 ? "Bu alandaki tüm kelimelerle tanıştın, yarın yenileri eklenecek." : `Bu alanda ${f.left} yeni kelime kaldı.`}
                   </p>
                 )}
               </li>

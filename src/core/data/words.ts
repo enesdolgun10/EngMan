@@ -1,13 +1,12 @@
 import type { CEFRLevel, PartOfSpeech, Word } from "../types.ts";
-import { EXTRA } from "./extra/index.ts";
 
 /**
  * Kelime havuzu.
  * Satır biçimi: "kelime|tür|seviye|türkçe anlam|örnek cümle"
  * tür: n=isim, v=fiil, adj=sıfat, adv=zarf, phr=kalıp/phrasal verb
  * Yeni kelime eklemek için ilgili alana bir satır eklemen yeterli.
- * Yapay zekâyla üretilen ek kelimeler ./extra/*.json dosyalarındadır
- * (bkz. scripts/words/generate.mjs).
+ * Buradakiler uygulamayla birlikte gelir. Her gün büyüyen ek kelimeler
+ * ./extra/*.json dosyalarındadır ve alan alan yüklenir (bkz. pool.ts).
  */
 const RAW: Record<string, string[]> = {
   software: [
@@ -490,29 +489,27 @@ const RAW: Record<string, string[]> = {
   ],
 };
 
-function parse(): Word[] {
-  const out: Word[] = [];
-  const seen = new Set<string>();
-  const categories = new Set([...Object.keys(RAW), ...Object.keys(EXTRA)]);
-  for (const category of categories) {
-    for (const row of [...(RAW[category] ?? []), ...(EXTRA[category] ?? [])]) {
-      const [word, pos, level, tr, example] = row.split("|");
-      const id = `${category}:${word}`;
-      if (seen.has(id)) continue;
-      seen.add(id);
-      out.push({
-        id,
-        word,
-        pos: pos as PartOfSpeech,
-        level: level as CEFRLevel,
-        tr,
-        example,
-        category,
-      });
-    }
+export const WORDS: Word[] = [];
+export const WORDS_BY_ID: Map<string, Word> = new Map();
+
+/** Satırları havuza ekler; zaten olan kelimeler atlanır. Eklenen sayısını döner. */
+export function addRows(category: string, rows: string[]): number {
+  let added = 0;
+  for (const row of rows) {
+    const [word, pos, level, tr, example] = row.split("|");
+    const id = `${category}:${word}`;
+    if (WORDS_BY_ID.has(id)) continue;
+    const w: Word = { id, word, pos: pos as PartOfSpeech, level: level as CEFRLevel, tr, example, category };
+    WORDS.push(w);
+    WORDS_BY_ID.set(id, w);
+    added++;
   }
-  return out;
+  return added;
 }
 
-export const WORDS: Word[] = parse();
-export const WORDS_BY_ID: Map<string, Word> = new Map(WORDS.map((w) => [w.id, w]));
+for (const [category, rows] of Object.entries(RAW)) addRows(category, rows);
+
+/** Yerleşik kelimelerin alan başına sayısı (ek kelimeler hariç). */
+export const BUILTIN_COUNTS: Record<string, number> = Object.fromEntries(
+  Object.entries(RAW).map(([category, rows]) => [category, rows.length]),
+);

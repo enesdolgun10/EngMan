@@ -10,6 +10,7 @@ import { ActivityCalendar } from "@/components/charts";
 import { buttonClass, masteryColor, Panel, Ring, Sheet } from "@/components/ui";
 import { Highlight, WordMeta } from "@/components/word";
 import { CATEGORIES } from "@/core/data/categories";
+import { POOL_TOTAL, poolCount } from "@/core/data/pool";
 import { WORDS } from "@/core/data/words";
 import { applyAnswer, buildQuestion, DAY, dayKey, intervalFromMastery, newProgress, rng, startOfDay } from "@/core/engine";
 import type { DailyStat, Word } from "@/core/types";
@@ -50,7 +51,7 @@ export default function Landing() {
         <section className="mt-12 grid items-center gap-12 md:mt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)] lg:gap-16">
           <div>
             <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1 text-sm text-muted shadow-panel">
-              <span className="size-1.5 rounded-full bg-good" /> {CATEGORIES.length} alan, {WORDS.length} kelime, kayıt gerekmez
+              <span className="size-1.5 rounded-full bg-good" /> {CATEGORIES.length} alan, {POOL_TOTAL} kelime, kayıt gerekmez
             </p>
             <h1 className="max-w-[14ch] font-display text-[2.6rem] leading-[1.02] font-extrabold md:text-5xl lg:text-6xl">
               İşinde kullanacağın İngilizceyi unutmadan öğren
@@ -78,7 +79,7 @@ export default function Landing() {
         <dl className="mt-20 grid grid-cols-2 overflow-hidden rounded-2xl border border-line/70 bg-card shadow-panel md:grid-cols-4">
           {[
             { v: CATEGORIES.length, k: "ilgi alanı", d: "Yazılımdan hukuka" },
-            { v: WORDS.length, k: "kelime", d: "Örnek cümlesiyle" },
+            { v: POOL_TOTAL, k: "kelime", d: "Örnek cümlesiyle" },
             { v: 5, k: "soru tipi", d: "Seçmekten yazmaya" },
             { v: "A1–C2", k: "seviye", d: "Kısa testle belirlenir" },
           ].map((s, i) => (
@@ -147,7 +148,7 @@ export default function Landing() {
                 <li key={c.id} className="rounded-xl border border-line/70 bg-card p-4 shadow-panel">
                   <div className="flex items-baseline justify-between gap-2">
                     <h3 className="font-semibold">{c.label}</h3>
-                    <span className="shrink-0 text-xs text-muted">{WORDS.filter((w) => w.category === c.id).length} kelime</span>
+                    <span className="shrink-0 text-xs text-muted">{poolCount(c.id)} kelime</span>
                   </div>
                   <p className="mt-1 text-sm text-muted">{c.description}</p>
                   <p className="mt-3 flex flex-wrap gap-1.5">
