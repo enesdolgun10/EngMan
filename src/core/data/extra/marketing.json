@@ -273,6 +273,13 @@
     "protocol|n|C1|protokol / prosedür|The team follows a strict protocol during critical system outages.",
     "frontline|adj|C1|ön hat / saha|Frontline staff represent our corporate identity to every incoming client.",
     "redress|n|C2|telafi / düzeltme|The company granted financial redress to clients affected by the outage.",
-    "triage|v|C2|önceliklendirmek|Support teams triage incoming tickets based on their urgency level."
+    "triage|v|C2|önceliklendirmek|Support teams triage incoming tickets based on their urgency level.",
+    "customer support|phr|A2|müşteri desteği|You can reach our customer support team through the live chat feature.",
+    "look into|phr|B1|incelemek / araştırmak|I will look into your request and update you by this afternoon.",
+    "get back to|phr|B1|geri dönmek|I will get back to you with more details by tomorrow morning.",
+    "hold the line|phr|B2|hatta kalmak|Please hold the line while I speak with the technical support team.",
+    "in the loop|phr|B2|haberdar etmek|I will keep you in the loop as we progress with your case.",
+    "valued client|phr|B2|değerli müşteri|As a valued client you are eligible for our priority support service.",
+    "make sure|phr|A2|emin olmak / sağlamak|I will make sure your account settings are updated before the deadline."
   ]
 }

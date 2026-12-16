@@ -240,6 +240,19 @@
     "explicit|adj|C1|açık / belirgin|The contract contains explicit details about the monthly payment.",
     "jargon|n|C1|mesleki dil / jargon|Try to avoid technical jargon when speaking to the customers.",
     "concise|adj|C1|kısa ve öz|Your executive summary should be concise and very well organized.",
-    "interlocutor|n|C2|muhatap / konuşulan kişi|It is important to look at your interlocutor during a conversation."
+    "interlocutor|n|C2|muhatap / konuşulan kişi|It is important to look at your interlocutor during a conversation.",
+    "greet|v|A1|selamlamak|We should greet the guests as they arrive at the event entrance.",
+    "invite|v|A2|davet etmek|I plan to invite my managers to the lunch next Monday afternoon.",
+    "agree|v|A2|aynı fikirde olmak / katılmak|I agree that we need a better system for our daily tasks.",
+    "question|n|A2|soru|Please feel free to ask a question during the training session today.",
+    "follow|v|B1|takip etmek / uymak|All staff must follow the safety guidelines during the emergency fire drill.",
+    "note|n|B1|not|I wrote a quick note to remember the key points from yesterday.",
+    "subject|n|B1|konu|We should change the subject because this topic is very sensitive today.",
+    "agreeable|adj|B2|uyumlu / hoş|He is an agreeable person who works well with everyone in groups.",
+    "clarification|n|B2|açıklama / aydınlatma|I need some clarification regarding the new rules for our remote workers.",
+    "briefing|n|B2|bilgilendirme toplantısı|The morning briefing will cover all the updates for the new project.",
+    "articulation|n|C1|telaffuz / ifade ediş|Her clear articulation of the facts helped everyone understand the complex issue.",
+    "eloquence|n|C2|etkili konuşma|His eloquence during the speech impressed all the members of the board.",
+    "comment|v|B1|yorum yapmak|It is not appropriate to comment on the personal lives of peers."
   ]
 }
