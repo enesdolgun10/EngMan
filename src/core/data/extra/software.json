@@ -456,6 +456,24 @@
     "overfit|v|C1|aşırı öğrenmek|The model might overfit if the available data is too small.",
     "stochastic|adj|C2|stokastik / rassal|The stochastic nature of the method ensures a variety of answers.",
     "hallucinate|v|C1|halüsinasyon görmek|Sometimes large language models hallucinate and provide completely false information.",
-    "latent|adj|C2|örtük|The model identifies latent factors that are not directly visible."
+    "latent|adj|C2|örtük|The model identifies latent factors that are not directly visible.",
+    "flaw|n|B2|kusur / hata|We found a major flaw in the logic during the review.",
+    "inspect|v|B2|incelemek / denetlemek|The team will inspect every component for potential manufacturing defects.",
+    "accuracy|n|B2|doğruluk / kesinlik|Higher accuracy is required for the new quality control standard.",
+    "thorough|adj|C1|kapsamlı / detaylı|A thorough examination revealed several hidden gaps in the logic.",
+    "reliability|n|C1|güvenilirlik|The reliability of the platform is our primary concern this year.",
+    "spot|v|B2|fark etmek / tespit etmek|It is difficult to spot these minor inconsistencies without good tools.",
+    "adjustment|n|B2|ayar / düzenleme|A small adjustment to the threshold will solve the current problem.",
+    "inaccurate|adj|C1|hatalı / yanlış|The report contained inaccurate figures regarding the total downtime.",
+    "faulty|adj|B2|arızalı / hatalı|We replaced the faulty hardware component to restore normal operations.",
+    "ensure|v|B1|sağlamak / garantiye almak|These steps ensure that the quality standards are always met.",
+    "correct|adj|A1|doğru|Make sure you select the correct configuration for the environment.",
+    "manual|adj|A2|manuel / elle|Some manual testing is still necessary for this complex feature.",
+    "standard|n|B1|standart|We must adhere to the industry standard for secure data handling.",
+    "stability|n|B2|kararlılık|Improving the stability of the platform is our top priority.",
+    "test case|phr|B1|test senaryosu|I wrote a new test case to cover the edge scenario.",
+    "qa|n|B2|kalite güvence|The QA department must approve the release before it goes live.",
+    "pass|v|A2|geçmek|The module did not pass the initial round of automated checks.",
+    "fail|v|A2|başarısız olmak|The build will fail if the unit tests do not finish."
   ]
 }
