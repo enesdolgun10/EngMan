@@ -474,6 +474,25 @@
     "test case|phr|B1|test senaryosu|I wrote a new test case to cover the edge scenario.",
     "qa|n|B2|kalite güvence|The QA department must approve the release before it goes live.",
     "pass|v|A2|geçmek|The module did not pass the initial round of automated checks.",
-    "fail|v|A2|başarısız olmak|The build will fail if the unit tests do not finish."
+    "fail|v|A2|başarısız olmak|The build will fail if the unit tests do not finish.",
+    "row|n|A1|satır|The table contains a row for each customer record.",
+    "column|n|A2|sütun|You need to add a new column to the table.",
+    "key|n|A2|anahtar|This unique key identifies each entry in the table.",
+    "value|n|A2|değer|The value in this cell is currently set to zero.",
+    "count|v|A2|saymak|We count the number of active records every hour.",
+    "sort|v|A2|sıralamak|Please sort the list by the date of creation.",
+    "match|v|A2|eşleşmek / uymak|The search results match your specified criteria perfectly.",
+    "empty|adj|A2|boş|An empty set returns no data during the process.",
+    "unique|adj|B1|eşsiz / benzersiz|Every record requires a unique identifier to avoid conflicts.",
+    "index|n|B1|indeks / dizin|An index helps to speed up the retrieval process.",
+    "subset|n|B1|alt küme|We analyzed a subset of the total user activity.",
+    "missing|adj|B1|eksik|There are missing values in the uploaded data file.",
+    "clean|v|B2|temizlemek|Data scientists clean the sets before running any models.",
+    "normalize|v|C1|normalleştirmek|You should normalize the data to remove redundant entries.",
+    "anonymize|v|C1|anonimleştirmek|We anonymize user records to ensure privacy and compliance.",
+    "integrity|n|C1|bütünlük|Constraints are necessary to maintain the data integrity always.",
+    "relational|adj|C1|ilişkisel|The team chose a relational model for this project.",
+    "partition|n|C1|bölümleme|Data partition helps manage very large sets of information.",
+    "metadata|n|C2|üstveri|The metadata provides context about the actual stored data."
   ]
 }
