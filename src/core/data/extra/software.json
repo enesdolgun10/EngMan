@@ -588,6 +588,12 @@
     "utilize|v|C1|kullanmak / yararlanmak|We should utilize all available assets to finish the job early.",
     "expedite|v|C1|hızlandırmak|We need to expedite the approval flow for this critical addition.",
     "viability|n|C2|uygulanabilirlik|They are currently assessing the long-term viability of the new business model.",
-    "scrutiny|n|C1|inceleme / denetim|Every line of writing undergoes intense scrutiny during the peer evaluation."
+    "scrutiny|n|C1|inceleme / denetim|Every line of writing undergoes intense scrutiny during the peer evaluation.",
+    "widget|n|B1|araç / küçük uygulama|We added a new weather widget to the primary dashboard.",
+    "drag|v|A2|sürüklemek|Users can drag the image to change its location on screen.",
+    "drop|v|A2|bırakmak|You should drop the file into the upload zone for processing.",
+    "spacing|n|B2|boşluk / aralık|The spacing between these buttons needs to be more consistent.",
+    "transparency|n|B2|saydamlık / şeffaflık|I adjusted the transparency of the background to see the map.",
+    "gesture|n|B2|hareket / jest|The application supports a swipe gesture for easier page navigation."
   ]
 }
