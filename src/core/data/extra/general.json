@@ -482,6 +482,10 @@
     "basin|n|C1|havza|The large basin supplies water for many industrial plants nearby.",
     "reservoir|n|C1|baraj gölü / rezervuar|The city depends on this reservoir for its daily water supply.",
     "gorge|n|C1|dar geçit / kanyon|A new road will be built over the deep gorge.",
-    "plateau|n|C2|plato / yayla|The high plateau offers a perfect location for wind turbines."
+    "plateau|n|C2|plato / yayla|The high plateau offers a perfect location for wind turbines.",
+    "tell|v|A1|anlatmak / söylemek|Tell us about your new marketing strategy.",
+    "say|v|A1|söylemek|What did the manager say about the budget?",
+    "hear|v|A2|duymak|Can everyone hear my presentation from the back?",
+    "read|v|A2|okumak|Read the contract thoroughly before signing it."
   ]
 }
