@@ -486,6 +486,12 @@
     "tell|v|A1|anlatmak / söylemek|Tell us about your new marketing strategy.",
     "say|v|A1|söylemek|What did the manager say about the budget?",
     "hear|v|A2|duymak|Can everyone hear my presentation from the back?",
-    "read|v|A2|okumak|Read the contract thoroughly before signing it."
+    "read|v|A2|okumak|Read the contract thoroughly before signing it.",
+    "cheer|v|B1|neşelendirmek / tezahürat yapmak|They tried to cheer up their colleague after the bad news.",
+    "desire|n|B2|arzu / istek|She showed a strong desire to lead the new division.",
+    "bitter|adj|B2|acı / kırgın|He remained bitter about the unfair dismissal from his firm.",
+    "passion|n|B1|tutku|She pursued her career in design with great passion.",
+    "sympathize|v|B2|sempati duymak / anlamak|I can certainly sympathize with your frustration over the delay.",
+    "sorrow|n|B2|keder / üzüntü|He expressed deep sorrow for the loss of his coworker."
   ]
 }

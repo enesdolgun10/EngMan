@@ -594,6 +594,20 @@
     "drop|v|A2|bırakmak|You should drop the file into the upload zone for processing.",
     "spacing|n|B2|boşluk / aralık|The spacing between these buttons needs to be more consistent.",
     "transparency|n|B2|saydamlık / şeffaflık|I adjusted the transparency of the background to see the map.",
-    "gesture|n|B2|hareket / jest|The application supports a swipe gesture for easier page navigation."
+    "gesture|n|B2|hareket / jest|The application supports a swipe gesture for easier page navigation.",
+    "assertion|n|C1|sav / doğrulama|The script includes an assertion to verify the calculated result is correct.",
+    "coverage|n|B2|kapsama|We need to increase our test coverage before the next major release.",
+    "dry run|phr|B2|prova / deneme|Let us perform a dry run to ensure the process works correctly.",
+    "flaky|adj|C1|tutarsız / güvenilmez|This flaky test occasionally fails even when the application code is correct.",
+    "fuzzing|n|C2|rastgele veri testi|We use fuzzing to discover potential vulnerabilities by injecting random input data.",
+    "glitch|n|B1|aksaklık / küçük hata|There was a minor glitch in the dashboard causing a display delay.",
+    "intermittent|adj|C1|aralıklı / kesintili|We are investigating an intermittent connection failure affecting our remote clients today.",
+    "quality|n|A2|kalite|Maintaining high software quality is our top priority for this sprint cycle.",
+    "reproducible|adj|C1|tekrarlanabilir|The reported issue is not easily reproducible on our local development machines.",
+    "sanity check|phr|B2|mantık kontrolü|Please perform a quick sanity check before pushing changes to the repository.",
+    "scenario|n|B1|senaryo|We wrote a test scenario to simulate a heavy traffic usage pattern.",
+    "smoke test|phr|B2|duman testi / temel kontrol|Run a smoke test to confirm the application boots up without errors.",
+    "unit test|n|B2|birim testi|Every developer should write a unit test for their new functional logic.",
+    "verify|v|B1|doğrulamak / onaylamak|We need to verify if the patch actually fixes the reported issue."
   ]
 }
