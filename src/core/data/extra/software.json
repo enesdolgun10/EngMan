@@ -608,6 +608,12 @@
     "scenario|n|B1|senaryo|We wrote a test scenario to simulate a heavy traffic usage pattern.",
     "smoke test|phr|B2|duman testi / temel kontrol|Run a smoke test to confirm the application boots up without errors.",
     "unit test|n|B2|birim testi|Every developer should write a unit test for their new functional logic.",
-    "verify|v|B1|doğrulamak / onaylamak|We need to verify if the patch actually fixes the reported issue."
+    "verify|v|B1|doğrulamak / onaylamak|We need to verify if the patch actually fixes the reported issue.",
+    "table|n|A1|tablo / çizelge|The table contains customer information and order history.",
+    "store|v|A2|saklamak / depolamak|We store customer details in a secure relational database.",
+    "number|n|A1|sayı / numara|The ID number must be unique for every entry.",
+    "date|n|A1|tarih|We record the exact registration date for every account.",
+    "truncate|v|C2|kısaltmak / kesmek|This operation will truncate the table and delete all rows.",
+    "purge|v|C2|temizlemek / silmek|Automated scripts purge expired logs every month."
   ]
 }
