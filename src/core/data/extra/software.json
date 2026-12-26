@@ -614,6 +614,9 @@
     "number|n|A1|sayı / numara|The ID number must be unique for every entry.",
     "date|n|A1|tarih|We record the exact registration date for every account.",
     "truncate|v|C2|kısaltmak / kesmek|This operation will truncate the table and delete all rows.",
-    "purge|v|C2|temizlemek / silmek|Automated scripts purge expired logs every month."
+    "purge|v|C2|temizlemek / silmek|Automated scripts purge expired logs every month.",
+    "plan|n|A1|plan / program|We need a good plan for the infrastructure migration.",
+    "balancer|n|B2|dengeleyici|A load balancer routes traffic across multiple backend instances.",
+    "machine|n|A1|makine|Each virtual machine requires a dedicated IP address."
   ]
 }
