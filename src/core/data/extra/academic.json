@@ -659,6 +659,25 @@
     "spectrophotometry|n|C1|spektrofotometri|Perform spectrophotometry to quantify nucleic acid purity in extractions.",
     "spectrophotometer|n|C1|spektrofotometre|Calibrate the spectrophotometer using a clean blank cuvette first.",
     "lysate|n|C2|lizat / hücre eriyiği|Chill the prepared bacterial lysate on ice during protein purification.",
-    "stoichiometry|n|C2|stokiyometri|Calculate the mass stoichiometry before mixing the active reactants."
+    "stoichiometry|n|C2|stokiyometri|Calculate the mass stoichiometry before mixing the active reactants.",
+    "email|n|A1|e-posta|Please send an email to the office if you need help.",
+    "book|v|A2|yer ayırtmak / rezerve etmek|You should book a study room before the final exam week.",
+    "print|v|A2|yazdırmak|I need to print these pages for my morning lecture tomorrow.",
+    "skill|n|A2|beceri / yetenek|Learning a new computer skill is useful for every science student.",
+    "hardly|adv|B1|neredeyse hiç|There is hardly enough space in this small research office today.",
+    "available|adj|B1|müsait / mevcut|The latest version of the software is available on the website.",
+    "organized|adj|B1|düzenli / organize|An organized workspace helps you finish your tasks much more quickly.",
+    "online|adj|A2|çevrimiçi|Access the online portal to check your personal academic records daily.",
+    "feedback|n|B1|geri bildirim|Constructive feedback from your peers can help you improve your work.",
+    "practice|v|A2|pratik yapmak|You must practice your spoken English before the upcoming project presentation.",
+    "update|v|B1|güncellemek|Please update your profile information in the university database right away.",
+    "manage|v|B1|yönetmek / idare etmek|It is hard to manage all your daily tasks without proper planning.",
+    "access|n|B1|erişim|Students have access to the main server from their private homes.",
+    "efficient|adj|B2|verimli|An efficient approach saves time when you perform long scientific calculations.",
+    "prioritize|v|B2|öncelik vermek|You should prioritize your main tasks to meet the project deadline.",
+    "alternative|n|B2|alternatif|We need to find an alternative way to store these digital records.",
+    "conclude|v|B2|sonuçlandırmak|The speakers will conclude the discussion with a short summary statement.",
+    "flexible|adj|B2|esnek|A flexible schedule allows researchers to work at their own pace.",
+    "strategic|adj|C1|stratejik|A strategic plan helps the department achieve its long-term research goals."
   ]
 }

@@ -17,17 +17,17 @@ export const EXTRA_LOADERS: Record<string, () => Promise<string[]>> = {
 };
 
 export const EXTRA_COUNTS: Record<string, number> = {
-  academic: 659,
-  business: 646,
-  design: 625,
-  engineering: 628,
-  finance: 624,
-  food: 625,
-  general: 560,
+  academic: 678,
+  business: 682,
+  design: 657,
+  engineering: 664,
+  finance: 654,
+  food: 659,
+  general: 598,
   health: 663,
   law: 674,
-  marketing: 642,
-  software: 652,
-  sports: 644,
-  travel: 655,
+  marketing: 677,
+  software: 690,
+  sports: 683,
+  travel: 682,
 };
